@@ -1,0 +1,3166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muruga Jewellery | Handcrafted Gold & Silver - Chennimalai</title>
+    
+    <!-- Content Security Policy for basic XSS protection -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://fonts.googleapis.com https://fonts.gstatic.com https://www.google.com https://maps.google.com https://www.google.co.in; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; iframe-src https://www.google.com https://www.google.co.in;">
+    
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Inline Styles (Premium Vanilla CSS) -->
+    <style>
+        /* CSS Variables - Color System & Tokens */
+        :root {
+            --primary: #6B0F1A;        /* Deep Maroon */
+            --primary-dark: #4A0A11;   /* Darker Maroon */
+            --accent: #C9A84C;         /* Premium Gold Accent */
+            --accent-light: #F0D080;   /* Light Gold for hover highlights */
+            --bg-warm: #FFFDF5;        /* Warm White background */
+            --text-dark: #2A1400;      /* Dark Charcoal/Gold-tinged text */
+            --text-light: #665544;     /* Muted body text */
+            --white: #ffffff;
+            --shadow-sm: 0 2px 8px rgba(107, 15, 26, 0.05);
+            --shadow-md: 0 8px 20px rgba(107, 15, 26, 0.08);
+            --shadow-lg: 0 16px 36px rgba(107, 15, 26, 0.12);
+            --border-gold: 1px solid rgba(201, 168, 76, 0.3);
+            --border-gold-focus: 1px solid rgba(201, 168, 76, 0.8);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        /* Basic Resets & Scroll Behavior */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* Offset for sticky navbar */
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-warm);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            outline: none;
+        }
+
+        /* Loading Spinner Overlay */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-warm);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(107, 15, 26, 0.1);
+            border-top: 4px solid var(--primary);
+            border-right: 4px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .spinner-logo {
+            font-family: var(--font-heading);
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Typography & Layout Utilities */
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+        }
+
+        .section-padding {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Buttons & Badges */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(107, 15, 26, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(107, 15, 26, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--accent);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(201, 168, 76, 0.2);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background-color: rgba(201, 168, 76, 0.15);
+            color: var(--primary-dark);
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* 1. Navbar Styles */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 253, 245, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--accent);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            gap: 10px;
+        }
+
+        .logo-symbol {
+            color: var(--accent);
+            font-size: 1.8rem;
+            filter: drop-shadow(0 2px 4px rgba(201, 168, 76, 0.3));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        /* 2. Hero Section */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 40%, #4A030A 100%);
+            color: var(--white);
+            padding: 120px 20px 100px;
+            text-align: center;
+            overflow: hidden;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        /* Background patterns */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(var(--accent) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        /* Gold Shimmer Text Animation */
+        @keyframes goldShimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #F0D080, #FFFDF5, #C9A84C, #FFFDF5, #F0D080);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: goldShimmer 5s linear infinite;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p.tagline {
+            font-size: 1.4rem;
+            font-family: var(--font-heading);
+            color: var(--accent-light);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .hero p.description {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-ctas {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .hero-badge-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--accent-light);
+        }
+
+        .hero-badge-item span.icon {
+            background-color: rgba(201, 168, 76, 0.2);
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* 3. Live Rates & Calculator Section */
+        .rates-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .rate-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .rate-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: var(--border-gold);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .rate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent);
+        }
+
+        /* Glowing Border animation class triggered on rate update */
+        @keyframes borderGlow {
+            0% { box-shadow: 0 0 5px rgba(201, 168, 76, 0.4); border-color: rgba(201, 168, 76, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(201, 168, 76, 0.9); border-color: var(--accent); }
+            100% { box-shadow: 0 0 5px rgba(201, 168, 76, 0.4); border-color: rgba(201, 168, 76, 0.3); }
+        }
+
+        .updated-glow {
+            animation: borderGlow 2s ease-in-out;
+        }
+
+        .rate-card .purity {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .rate-card .price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: var(--font-heading);
+            margin-bottom: 8px;
+        }
+
+        .rate-card .unit {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .rate-card .updated-time {
+            font-size: 0.75rem;
+            color: #887766;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 8px;
+            display: block;
+        }
+
+        /* Calculator Card */
+        .calculator-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            border: var(--border-gold);
+            border-top: 4px solid var(--primary);
+        }
+
+        .calculator-card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 6px;
+            border: 1px solid #D5C295;
+            background-color: #FCFAF5;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            background-color: var(--white);
+            box-shadow: 0 0 6px rgba(107, 15, 26, 0.15);
+        }
+
+        .calculator-results {
+            margin-top: 25px;
+            background-color: var(--bg-warm);
+            border-radius: 8px;
+            padding: 18px;
+            border: 1px dashed var(--accent);
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        .calc-row.total {
+            border-top: 1px solid rgba(201, 168, 76, 0.3);
+            padding-top: 10px;
+            margin-top: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .making-charge-info {
+            font-size: 0.75rem;
+            color: #887766;
+            margin-top: 5px;
+            display: block;
+            font-style: italic;
+        }
+
+        /* History Table Block */
+        .history-block {
+            margin-top: 40px;
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            border: var(--border-gold);
+            grid-column: span 2;
+        }
+
+        .history-block h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.92rem;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        th {
+            background-color: rgba(107, 15, 26, 0.04);
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover td {
+            background-color: rgba(255, 253, 245, 0.6);
+        }
+
+        /* 4. Jewellery Collections Section */
+        .catalog-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: var(--white);
+            border: 1px solid rgba(201, 168, 76, 0.4);
+            color: var(--text-dark);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover, 
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(107, 15, 26, 0.15);
+        }
+
+        .search-wrapper {
+            position: relative;
+            min-width: 280px;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            padding: 10px 16px 10px 40px;
+            border-radius: 25px;
+            border: 1px solid #D5C295;
+            background-color: var(--white);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .search-wrapper::before {
+            content: '🔍';
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.95rem;
+            opacity: 0.6;
+        }
+
+        .search-wrapper input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 8px rgba(107, 15, 26, 0.1);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: var(--border-gold);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .product-media {
+            height: 200px;
+            background: radial-gradient(circle, var(--bg-warm) 0%, #F5EFE0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 5rem;
+            position: relative;
+            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+            user-select: none;
+        }
+
+        .product-media::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 10px;
+            height: 10px;
+            background-color: rgba(201, 168, 76, 0.4);
+            border-radius: 50%;
+        }
+
+        .product-details {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-purity-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            background-color: rgba(107, 15, 26, 0.06);
+            color: var(--primary);
+            padding: 3px 8px;
+            border-radius: 4px;
+            align-self: flex-start;
+            margin-bottom: 10px;
+            border: 1px solid rgba(107, 15, 26, 0.15);
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .product-weight {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            margin-top: auto;
+            margin-bottom: 20px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 12px;
+        }
+
+        .product-price span.price-label {
+            font-size: 0.8rem;
+            font-family: var(--font-body);
+            color: var(--text-light);
+            font-weight: 400;
+            display: block;
+        }
+
+        .product-actions {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 10px;
+        }
+
+        .product-actions .btn {
+            padding: 10px 12px;
+            font-size: 0.82rem;
+        }
+
+        /* 5. Order / Booking Section */
+        .order-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .form-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+            border: var(--border-gold);
+        }
+
+        .order-info {
+            padding-top: 20px;
+        }
+
+        .order-info h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .order-info p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .trust-badge-row {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .trust-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .trust-item-icon {
+            font-size: 1.8rem;
+            background-color: rgba(201, 168, 76, 0.15);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1px solid var(--accent);
+        }
+
+        .trust-item-text h4 {
+            font-size: 1rem;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .trust-item-text p {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            margin-bottom: 0;
+        }
+
+        /* 6. About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-story h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .about-story p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .trust-badges-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .about-badge {
+            text-align: center;
+            background-color: rgba(107, 15, 26, 0.03);
+            border: var(--border-gold);
+            padding: 20px 10px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .about-badge:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            background-color: var(--white);
+        }
+
+        .about-badge span.emoji {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .about-badge span.title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .about-map-block {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .map-wrapper {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            border-radius: 12px;
+            border: var(--border-gold);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .working-hours-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--accent);
+        }
+
+        .working-hours-card h4 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            margin-bottom: 6px;
+            border-bottom: 1px dashed rgba(0,0,0,0.05);
+            padding-bottom: 6px;
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        /* 7. Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 50px;
+        }
+
+        .contact-info-card {
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info-card::before {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background-color: rgba(201, 168, 76, 0.1);
+            border-radius: 50%;
+        }
+
+        .contact-info-card h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--accent-light);
+        }
+
+        .contact-info-card p.intro {
+            font-size: 0.95rem;
+            margin-bottom: 35px;
+            opacity: 0.9;
+        }
+
+        .contact-detail-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            align-items: flex-start;
+        }
+
+        .contact-detail-item .icon {
+            font-size: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.15);
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--accent-light);
+        }
+
+        .contact-detail-item h4 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 0.7;
+            margin-bottom: 3px;
+        }
+
+        .contact-detail-item p,
+        .contact-detail-item a {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .contact-detail-item a:hover {
+            color: var(--accent-light);
+            text-decoration: underline;
+        }
+
+        .contact-social-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .contact-social-buttons .btn {
+            flex-grow: 1;
+            font-size: 0.88rem;
+        }
+
+        /* 8. Admin Panel Drawer/Section */
+        .admin-section {
+            background-color: #f7f3e8;
+            border-top: 4px solid var(--accent);
+            padding: 80px 20px;
+            margin-top: 60px;
+        }
+
+        .admin-login-box {
+            max-width: 420px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 40px 30px;
+            border: var(--border-gold);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        .admin-login-box h3 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        .admin-login-box p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 25px;
+        }
+
+        .admin-dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .admin-header h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .admin-content-pane {
+            display: none;
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            border: var(--border-gold);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .admin-content-pane.active {
+            display: block;
+        }
+
+        .admin-rates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .admin-status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .status-pending { background-color: #FEF3C7; color: #D97706; }
+        .status-confirmed { background-color: #DBEAFE; color: #2563EB; }
+        .status-delivered { background-color: #D1FAE5; color: #059669; }
+
+        .admin-session-alert {
+            font-size: 0.8rem;
+            color: var(--primary);
+            text-align: right;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        /* 9. Modal UI Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(42, 20, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1001;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background-color: var(--bg-warm);
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            border: var(--border-gold);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.3rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-light);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        /* Detail Modal Price Breakdown styling */
+        .price-breakdown {
+            margin-top: 15px;
+            border-top: 1px solid rgba(0,0,0,0.08);
+            padding-top: 15px;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            border-top: 4px solid var(--accent);
+            padding: 50px 20px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--accent-light);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .footer-col p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--accent-light);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .footer-bottom a:hover {
+            color: var(--accent-light);
+        }
+
+        /* Toast Notifications */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1002;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background-color: var(--white);
+            color: var(--text-dark);
+            border-left: 4px solid var(--accent);
+            box-shadow: var(--shadow-lg);
+            padding: 16px 20px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            min-width: 300px;
+            max-width: 450px;
+            pointer-events: auto;
+            transform: translateX(120%);
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: var(--border-gold);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-success {
+            border-left-color: #059669;
+        }
+
+        .toast-error {
+            border-left-color: var(--primary);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .rates-container,
+            .order-layout,
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .history-block {
+                grid-column: span 1;
+            }
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                position: fixed;
+                top: 76px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 76px);
+                background-color: var(--bg-warm);
+                flex-direction: column;
+                padding: 40px;
+                gap: 25px;
+                transition: var(--transition);
+                border-top: 1px solid rgba(201, 168, 76, 0.2);
+                box-shadow: var(--shadow-lg);
+                align-items: flex-start;
+            }
+            .nav-links.mobile-active {
+                left: 0;
+            }
+            .hamburger {
+                display: block;
+            }
+            .hero-ctas {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+            .footer-col h4::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            .form-card {
+                padding: 24px;
+            }
+            .contact-info-card {
+                padding: 24px;
+            }
+        }
+
+        /* 10. Print Friendly Styles for Receipt */
+        @media print {
+            body {
+                background: white;
+                color: black;
+                font-size: 12pt;
+            }
+            header, footer, .hero, #rates, #collections, #about, #contact, .admin-section, .btn, #toast-container, .modal-close {
+                display: none !important;
+            }
+            .modal-overlay {
+                position: relative;
+                opacity: 1;
+                visibility: visible;
+                background: none;
+                backdrop-filter: none;
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+            .modal-box {
+                border: none;
+                box-shadow: none;
+                max-width: 100%;
+                width: 100%;
+                transform: none;
+            }
+            .modal-header {
+                background: none;
+                color: black;
+                border-bottom: 2px solid black;
+                padding: 10px 0;
+            }
+            .modal-body {
+                padding: 20px 0;
+            }
+            .price-breakdown {
+                border-top: 1px solid black;
+                margin-top: 10px;
+                padding-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen Overlay -->
+    <div id="loading-screen">
+        <div class="spinner"></div>
+        <div class="spinner-logo">ॐ MURUGA JEWELLERY</div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- Sticky Navbar -->
+    <header id="main-header">
+        <nav class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-symbol">ॐ</span>
+                <span>Muruga Jewellery</span>
+            </a>
+            <button class="hamburger" id="nav-toggle" aria-label="Toggle Navigation">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-item active">Home</a></li>
+                <li><a href="#rates" class="nav-item">Gold & Silver Rate</a></li>
+                <li><a href="#collections" class="nav-item">Collections</a></li>
+                <li><a href="#order" class="nav-item">Order</a></li>
+                <li><a href="#about" class="nav-item">About</a></li>
+                <li><a href="#contact" class="nav-item">Contact</a></li>
+                <li><a href="#admin" class="nav-item" style="border: 1px solid var(--accent); padding: 4px 10px; border-radius: 4px; font-size: 0.8rem;">Admin Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="badge" style="margin-bottom: 15px;">100% BIS 916 Hallmark Certified</span>
+            <h1 class="shimmer-text">Handcrafted Gold Jewellery from the Heart of Chennimalai</h1>
+            <!-- Shop details can be changed here -->
+            <p class="tagline">"Pure Gold. Pure Trust. Since 1998."</p>
+            <p class="description">
+                Explore our exquisite selection of 22KT and 18KT KDM gold ornaments. Crafted with precision, traditional design, and modern elegance for every auspicious occasion.
+            </p>
+            <div class="hero-ctas">
+                <a href="#collections" class="btn btn-primary">✨ View Collections</a>
+                <a href="#rates" class="btn btn-secondary">📈 Today's Gold Rate</a>
+            </div>
+            <div class="hero-badges">
+                <div class="hero-badge-item">
+                    <span class="icon">✓</span>
+                    <span>916 KDM Purity Guaranteed</span>
+                </div>
+                <div class="hero-badge-item">
+                    <span class="icon">ॐ</span>
+                    <span>Traditional Craftsmanship</span>
+                </div>
+                <div class="hero-badge-item">
+                    <span class="icon">₹</span>
+                    <span>Best Market Exchange Value</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Live Rates & Calculator Section -->
+    <section id="rates" class="section-padding">
+        <div class="section-header">
+            <h2>Today's Market Rate - Chennimalai</h2>
+            <p>Live gold and silver rates refreshed daily. Stored and verified locally for transparency.</p>
+        </div>
+
+        <div class="rates-container">
+            <!-- Rate Cards Grid -->
+            <div>
+                <div class="rate-cards-grid">
+                    <div class="rate-card" id="card-gold22">
+                        <div class="purity">22KT Gold</div>
+                        <div class="price" id="rate-gold22">₹0</div>
+                        <div class="unit">per gram</div>
+                        <span class="updated-time" id="time-gold22">Loading...</span>
+                    </div>
+                    <div class="rate-card" id="card-gold24">
+                        <div class="purity">24KT Gold</div>
+                        <div class="price" id="rate-gold24">₹0</div>
+                        <div class="unit">per gram (99.9% Pure)</div>
+                        <span class="updated-time" id="time-gold24">Loading...</span>
+                    </div>
+                    <div class="rate-card" id="card-gold18">
+                        <div class="purity">18KT Gold</div>
+                        <div class="price" id="rate-gold18">₹0</div>
+                        <div class="unit">per gram</div>
+                        <span class="updated-time" id="time-gold18">Loading...</span>
+                    </div>
+                    <div class="rate-card" id="card-silver-g">
+                        <div class="purity">Silver</div>
+                        <div class="price" id="rate-silver-g">₹0</div>
+                        <div class="unit">per gram</div>
+                        <span class="updated-time" id="time-silver-g">Loading...</span>
+                    </div>
+                    <div class="rate-card" id="card-silver-kg">
+                        <div class="purity">Silver</div>
+                        <div class="price" id="rate-silver-kg">₹0</div>
+                        <div class="unit">per Kilogram (1kg)</div>
+                        <span class="updated-time" id="time-silver-kg">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gold Weight Calculator -->
+            <div class="calculator-card">
+                <h3>Gold & Silver Calculator</h3>
+                <form id="price-calc-form" onsubmit="return false;">
+                    <div class="form-group">
+                        <label for="calc-weight">Weight (in grams)</label>
+                        <input type="number" id="calc-weight" min="0.1" step="0.001" placeholder="Enter weight e.g. 8" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="calc-metal">Select Metal & Purity</label>
+                        <select id="calc-metal">
+                            <option value="gold22" selected>22KT Gold</option>
+                            <option value="gold24">24KT Gold</option>
+                            <option value="gold18">18KT Gold</option>
+                            <option value="silver">Silver</option>
+                        </select>
+                    </div>
+                    
+                    <div class="calculator-results">
+                        <div class="calc-row">
+                            <span>Base Rate:</span>
+                            <span id="calc-res-rate">₹0 / g</span>
+                        </div>
+                        <div class="calc-row">
+                            <span>Metal Value:</span>
+                            <span id="calc-res-metal">₹0</span>
+                        </div>
+                        <div class="calc-row">
+                            <span>Making Charges (<span id="calc-res-making-pct">12</span>%):</span>
+                            <span id="calc-res-making">₹0</span>
+                        </div>
+                        <div class="calc-row">
+                            <span>GST (3%):</span>
+                            <span id="calc-res-gst">₹0</span>
+                        </div>
+                        <div class="calc-row total">
+                            <span>Estimated Total:</span>
+                            <span id="calc-res-total">₹0</span>
+                        </div>
+                        <span class="making-charge-info">* Estimates might vary based on intricate design demands.</span>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Rate History Block -->
+            <div class="history-block">
+                <h3>Rate Trend (Last 7 Days)</h3>
+                <div class="table-container">
+                    <table id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>22KT Gold (per g)</th>
+                                <th>24KT Gold (per g)</th>
+                                <th>18KT Gold (per g)</th>
+                                <th>Silver (per g)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Jewellery Collections Section -->
+    <section id="collections" class="section-padding" style="background-color: rgba(255,255,255,0.5);">
+        <div class="section-header">
+            <h2>Jewellery Collections</h2>
+            <p>Browse our catalog of legacy designs. Prices are dynamic and calculated using today's market rate.</p>
+        </div>
+
+        <div class="catalog-controls">
+            <!-- Filter Tabs -->
+            <div class="tabs-container" id="category-tabs">
+                <button class="tab-btn active" data-category="all">All Ornaments</button>
+                <button class="tab-btn" data-category="necklaces">Necklaces</button>
+                <button class="tab-btn" data-category="bangles">Bangles</button>
+                <button class="tab-btn" data-category="earrings">Earrings</button>
+                <button class="tab-btn" data-category="rings">Rings</button>
+                <button class="tab-btn" data-category="temple">Temple Jewellery</button>
+                <button class="tab-btn" data-category="bridal">Bridal Sets</button>
+                <button class="tab-btn" data-category="chains">Chains</button>
+                <button class="tab-btn" data-category="anklets">Anklets</button>
+                <button class="tab-btn" data-category="kids">Kids Jewellery</button>
+            </div>
+
+            <!-- Search bar -->
+            <div class="search-wrapper">
+                <input type="text" id="catalog-search" placeholder="Search product name...">
+            </div>
+        </div>
+
+        <!-- Dynamic Product Grid -->
+        <div class="products-grid" id="products-grid">
+            <!-- Populated via JS -->
+        </div>
+    </section>
+
+    <!-- 5. Order / Booking Section -->
+    <section id="order" class="section-padding">
+        <div class="section-header">
+            <h2>Place Your Order / Enquiry</h2>
+            <p>Send an direct reservation query. No online payment required; pay during pickup at store.</p>
+        </div>
+
+        <div class="order-layout">
+            <!-- Info and trust signals -->
+            <div class="order-info">
+                <h3>Reserve & Collect Ornaments</h3>
+                <p>
+                    Reserve designs you love online. Once submitted, our representatives in Chennimalai will verify the availability and lock in the rate. You can pick up the ornaments at our showroom.
+                </p>
+                <div class="trust-badge-row">
+                    <div class="trust-item">
+                        <div class="trust-item-icon">📜</div>
+                        <div class="trust-item-text">
+                            <h4>Locked-in Market Rate</h4>
+                            <p>Rates are determined at the time of order confirmation, protecting you from sudden gold rate spikes.</p>
+                        </div>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-item-icon">📱</div>
+                        <div class="trust-item-text">
+                            <h4>Direct WhatsApp Tracking</h4>
+                            <p>Get instant updates on order readiness and direct line of communication with owners.</p>
+                        </div>
+                    </div>
+                    <div class="trust-item">
+                        <div class="trust-item-icon">🤝</div>
+                        <div class="trust-item-text">
+                            <h4>Secure Local Business</h4>
+                            <p>Since 1998, serving the community with transparency and zero data sharing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Form -->
+            <div class="form-card">
+                <form id="order-enquiry-form">
+                    <div class="form-group">
+                        <label for="order-name">Full Name <span style="color: var(--primary);">*</span></label>
+                        <input type="text" id="order-name" placeholder="E.g. Shanmugam Sundaram" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="order-phone">Phone Number (10-Digit Mobile) <span style="color: var(--primary);">*</span></label>
+                        <input type="tel" id="order-phone" placeholder="E.g. 9876543210" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian Mobile Number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="order-email">Email Address (Optional)</label>
+                        <input type="email" id="order-email" placeholder="E.g. customer@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="order-city">City / Area</label>
+                        <input type="text" id="order-city" placeholder="E.g. Chennimalai, Erode">
+                    </div>
+                    <div class="form-group">
+                        <label for="order-product">Select Ornament / Design <span style="color: var(--primary);">*</span></label>
+                        <select id="order-product" required>
+                            <option value="" disabled selected>Choose a design...</option>
+                            <!-- Populated via JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="order-qty">Quantity</label>
+                        <input type="number" id="order-qty" min="1" max="100" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="order-notes">Special Instructions / Custom Design Requests</label>
+                        <textarea id="order-notes" rows="4" placeholder="Mention sizing changes, weight customization, engraving text..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="order-time">Preferred Callback Time</label>
+                        <select id="order-time">
+                            <option value="Morning">Morning (9 AM - 12 PM)</option>
+                            <option value="Afternoon" selected>Afternoon (12 PM - 5 PM)</option>
+                            <option value="Evening">Evening (5 PM - 9 PM)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">📤 Send Order Enquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. About Section -->
+    <section id="about" class="section-padding" style="background-color: rgba(107, 15, 26, 0.02); border-top: 1px solid rgba(201, 168, 76, 0.2); border-bottom: 1px solid rgba(201, 168, 76, 0.2);">
+        <div class="section-header">
+            <h2>About Muruga Jewellery</h2>
+            <p>Our legacy of purity, trust, and premium craftsmanship serving Chennimalai families.</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-story">
+                <h3>Serving Families Since 1998</h3>
+                <p>
+                    Established in the weaving hub of Chennimalai, Erode, Muruga Jewellery has been a symbol of integrity and brilliance for generations. Over the past 28 years, we have served thousands of families, celebrating relationships with pure gold.
+                </p>
+                <p>
+                    We specialize in traditional Tamil wedding jewellery (Thali / Mangalsutra, Kasu Mala, Temple items) and daily wear collections. Every piece of gold sold carries the government-authorized BIS Hallmark seal.
+                </p>
+                
+                <div class="trust-badges-grid">
+                    <div class="about-badge">
+                        <span class="emoji">🛡️</span>
+                        <span class="title">BIS 916 Hallmark</span>
+                    </div>
+                    <div class="about-badge">
+                        <span class="emoji">✨</span>
+                        <span class="title">100% KDM Purity</span>
+                    </div>
+                    <div class="about-badge">
+                        <span class="emoji">🔄</span>
+                        <span class="title">Easy Exchange</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-map-block">
+                <div class="working-hours-card">
+                    <h4>Showroom Timings</h4>
+                    <div class="hours-row">
+                        <span>Monday - Saturday</span>
+                        <span>09:30 AM - 08:30 PM</span>
+                    </div>
+                    <div class="hours-row" style="color: var(--primary);">
+                        <span>Sunday</span>
+                        <span>10:00 AM - 01:30 PM (Half Day)</span>
+                    </div>
+                </div>
+                <!-- Google Maps Embed centered on Chennimalai -->
+                <div class="map-wrapper">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15655.452684825964!2d77.59599554868453!3d11.197397732296766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba9688df2cb40ab%3A0xc34a66a1e948c267!2sChennimalai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1717882200000!5m2!1sen!2sin" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Contact Section -->
+    <section id="contact" class="section-padding">
+        <div class="section-header">
+            <h2>Get in Touch</h2>
+            <p>Have a custom design query or need details? Contact us directly or visit our showroom.</p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Contact Details Card -->
+            <div class="contact-info-card">
+                <h3>Store Location</h3>
+                <p class="intro">Come check our collection in-person or call us for pricing queries.</p>
+                
+                <div class="contact-detail-item">
+                    <div class="icon">📍</div>
+                    <div>
+                        <h4>Address</h4>
+                        <p>Muruga Jewellery,<br>Car Street (Ther Mutti Junction),<br>Chennimalai - 638051,<br>Erode District, Tamil Nadu</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail-item">
+                    <div class="icon">📞</div>
+                    <div>
+                        <h4>Call Us</h4>
+                        <p><a href="tel:+919443720210">+91 94437 20210</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-detail-item">
+                    <div class="icon">✉️</div>
+                    <div>
+                        <h4>Email</h4>
+                        <p><a href="mailto:enquiry@murugajewellery.com">enquiry@murugajewellery.com</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-social-buttons">
+                    <a href="tel:+919443720210" class="btn btn-secondary" style="border-color: var(--accent-light); color: var(--accent-light);">📞 Call Now</a>
+                    <a href="https://wa.me/919443720210" target="_blank" rel="noopener" class="btn btn-primary" style="background-color: #25D366; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2);">💬 WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Direct Contact Form -->
+            <div class="form-card">
+                <h3>Enquiry Form</h3>
+                <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 20px;">For custom jewelry queries or general messages.</p>
+                <form id="general-contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">Full Name <span style="color: var(--primary);">*</span></label>
+                        <input type="text" id="contact-name" placeholder="E.g. Karuppusamy" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-phone">Phone Number <span style="color: var(--primary);">*</span></label>
+                        <input type="tel" id="contact-phone" placeholder="E.g. 9876543210" pattern="[6-9][0-9]{9}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-msg">Your Message / Query <span style="color: var(--primary);">*</span></label>
+                        <textarea id="contact-msg" rows="4" placeholder="Write details about the designs you are interested in..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">✉️ Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Admin Panel Section -->
+    <section id="admin" class="admin-section">
+        <div class="section-header">
+            <h2>Admin Control Panel</h2>
+            <p>Restricted access for showroom staff to update today's rates and verify order bookings.</p>
+        </div>
+
+        <!-- Login Panel (if session not active) -->
+        <div class="admin-login-box" id="admin-login-view">
+            <h3>Staff Authentication</h3>
+            <p>Please enter the dashboard passkey. Default passkey: <code>muruga@admin</code></p>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <input type="password" id="admin-pass" placeholder="Enter Admin Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">🔓 Unlock Dashboard</button>
+            </form>
+        </div>
+
+        <!-- Logged In Admin Dashboard (Hidden by default) -->
+        <div class="admin-dashboard" id="admin-dashboard-view" style="display: none;">
+            <div class="admin-header">
+                <div>
+                    <h3>Showroom Dashboard</h3>
+                    <div class="admin-session-alert" id="admin-session-timer">Session active. Auto-locks after 30 mins of inactivity.</div>
+                </div>
+                <div>
+                    <button class="btn btn-secondary" id="admin-logout-btn" style="padding: 8px 16px; font-size: 0.88rem;">🔒 Logout</button>
+                </div>
+            </div>
+
+            <!-- Sub Nav Tabs for Dashboard -->
+            <div class="admin-tabs">
+                <button class="tab-btn active" id="btn-tab-rates" onclick="switchAdminTab('rates-pane')">📈 Today's Rates</button>
+                <button class="tab-btn" id="btn-tab-orders" onclick="switchAdminTab('orders-pane')">📋 Order Bookings (<span id="admin-order-count">0</span>)</button>
+            </div>
+
+            <!-- Tab Pane 1: Rate Management -->
+            <div class="admin-content-pane active" id="pane-admin-rates-pane">
+                <h4 style="color: var(--primary); margin-bottom: 20px; font-size: 1.3rem;">Modify Today's Live Rates (₹ per gram / kg)</h4>
+                <form id="admin-rates-form">
+                    <div class="admin-rates-grid">
+                        <div class="form-group">
+                            <label for="rate-in-gold22">22KT Gold Rate (per g)</label>
+                            <input type="number" id="rate-in-gold22" min="1" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rate-in-gold24">24KT Gold Rate (per g)</label>
+                            <input type="number" id="rate-in-gold24" min="1" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rate-in-gold18">18KT Gold Rate (per g)</label>
+                            <input type="number" id="rate-in-gold18" min="1" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rate-in-silver-g">Silver Rate (per g)</label>
+                            <input type="number" id="rate-in-silver-g" min="1" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rate-in-silver-kg">Silver Rate (per kg)</label>
+                            <input type="number" id="rate-in-silver-kg" min="1" step="0.01" required>
+                        </div>
+                    </div>
+
+                    <h4 style="color: var(--primary); margin-bottom: 20px; font-size: 1.1rem; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 20px;">Making Charge Configuration (%)</h4>
+                    <div class="admin-rates-grid" style="grid-template-columns: 1fr 1fr; max-width: 500px;">
+                        <div class="form-group">
+                            <label for="config-making-gold">Gold Making Charge (%)</label>
+                            <input type="number" id="config-making-gold" min="0" max="100" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="config-making-silver">Silver Making Charge (%)</label>
+                            <input type="number" id="config-making-silver" min="0" max="100" step="0.1" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">💾 Save Rates & Notify Catalog</button>
+                </form>
+            </div>
+
+            <!-- Tab Pane 2: Order Management -->
+            <div class="admin-content-pane" id="pane-admin-orders-pane">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+                    <h4 style="color: var(--primary); font-size: 1.3rem;">Customer Enquiries log</h4>
+                    <button class="btn btn-secondary" id="admin-export-csv" style="padding: 8px 16px; font-size: 0.85rem;">📥 Export Log as CSV</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Name & Details</th>
+                                <th>Contact Number</th>
+                                <th>Product Details</th>
+                                <th>Callback Time</th>
+                                <th>Date/Time</th>
+                                <th>Receipt</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-table-body">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Detail modal structure -->
+    <div class="modal-overlay" id="product-detail-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-product-title">Product Details</h3>
+                <button class="modal-close" onclick="closeProductModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px;">
+                    <div id="modal-product-emoji" style="font-size: 4rem; background: var(--bg-warm); width: 90px; height: 90px; border-radius: 8px; border: var(--border-gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">📿</div>
+                    <div>
+                        <h4 id="modal-product-name" style="font-size: 1.3rem; color: var(--primary);">Lakshmi Temple Necklace</h4>
+                        <p id="modal-product-meta" style="font-size: 0.9rem; color: var(--text-light); margin-top: 3px;">Weight: 18.5g | Purity: 22KT</p>
+                    </div>
+                </div>
+
+                <div class="price-breakdown">
+                    <h5 style="color: var(--primary-dark); font-size: 1rem; margin-bottom: 10px; border-bottom: 1px dashed rgba(0,0,0,0.1); padding-bottom: 5px;">Estimated Valuation Breakdown</h5>
+                    <div class="calc-row">
+                        <span>Base Metal Rate:</span>
+                        <span id="modal-rate-val">₹0 / g</span>
+                    </div>
+                    <div class="calc-row">
+                        <span>Metal Value (Weight × Rate):</span>
+                        <span id="modal-metal-val">₹0</span>
+                    </div>
+                    <div class="calc-row">
+                        <span>Making Charges (<span id="modal-making-pct">12</span>%):</span>
+                        <span id="modal-making-val">₹0</span>
+                    </div>
+                    <div class="calc-row">
+                        <span>GST (3%):</span>
+                        <span id="modal-gst-val">₹0</span>
+                    </div>
+                    <div class="calc-row total">
+                        <span>Estimated Price:</span>
+                        <span id="modal-total-val">₹0</span>
+                    </div>
+                    <div style="font-size: 0.75rem; color: #887766; margin-top: 10px; line-height: 1.3;">
+                        * This breakdown is calculated dynamically based on today's localized live gold market rates and standard government taxes.
+                    </div>
+                </div>
+
+                <div style="margin-top: 25px; display: flex; gap: 15px;">
+                    <button class="btn btn-secondary" onclick="window.print()" style="flex-grow: 1;">🖨️ Print Receipt</button>
+                    <button class="btn btn-primary" id="modal-order-btn" style="flex-grow: 1.5;">🛍️ Order Design</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <a href="#home" class="logo" style="color: var(--accent-light); margin-bottom: 15px;">
+                    <span class="logo-symbol">ॐ</span>
+                    <span>Muruga Jewellery</span>
+                </a>
+                <p>Pure gold, pure relationships. Providing trust and premium ornaments to Erode district communities since 1998.</p>
+                <p style="color: var(--accent-light); font-weight: 600; margin-top: 15px;">BIS Hallmark certified gold showroom.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home Banner</a></li>
+                    <li><a href="#rates">Today's Gold Rate</a></li>
+                    <li><a href="#collections">Jewellery Collections</a></li>
+                    <li><a href="#order">Order / Enquiry Form</a></li>
+                    <li><a href="#about">About & Story</a></li>
+                    <li><a href="#contact">Contact details</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Showroom Address</h4>
+                <p>📍 Car Street (Ther Mutti Junction),<br>Chennimalai - 638051,<br>Erode District, Tamil Nadu</p>
+                <p>📞 Phone: <a href="tel:+919443720210" style="color: var(--accent-light);">+91 94437 20210</a></p>
+                <p>✉️ Email: <a href="mailto:enquiry@murugajewellery.com" style="color: var(--accent-light);">enquiry@murugajewellery.com</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Muruga Jewellery Chennimalai. All rights reserved. Locally secured client data.</p>
+            <p>Designed with ॐ | <a href="#admin" style="text-decoration: underline;">Staff Dashboard</a></p>
+        </div>
+    </footer>
+
+    <!-- Core Javascript Code -->
+    <script>
+        /**
+         * ==========================================
+         * SHOP CONFIGURATION & DATA REPOSITORY
+         * ==========================================
+         * Admin: Edit these variables to modify default numbers & shop details.
+         */
+        const SHOP_CONFIG = {
+            whatsappNumber: "919443720210", // Target WhatsApp number (with 91 country code, no +)
+            contactPhone: "+91 94437 20210",  // Readable call phone
+            contactEmail: "enquiry@murugajewellery.com",
+            estYear: "1998",
+            defaultPasskey: "muruga@admin" // Default password
+        };
+
+        // Standard Default Rates (Used if LocalStorage is empty)
+        const DEFAULT_RATES = {
+            gold22: 6500,
+            gold24: 7100,
+            gold18: 5320,
+            silver_g: 95,
+            silver_kg: 95000,
+            makingGold: 12,    // % Making charge
+            makingSilver: 8,    // % Making charge
+            lastUpdated: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+        };
+
+        // Static Default Products Catalog (Hardcoded defaults)
+        const STATIC_PRODUCTS = [
+            { id: 1, name: "Lakshmi Temple Necklace", category: "temple", weight: 18.5, purity: "22KT", emoji: "📿" },
+            { id: 2, name: "Chandbali Jhumka Pair", category: "earrings", weight: 8.2, purity: "22KT", emoji: "💎" },
+            { id: 3, name: "Kasu Mala (Coin Necklace)", category: "temple", weight: 28.0, purity: "22KT", emoji: "📿" },
+            { id: 4, name: "Daily Wear Chain", category: "chains", weight: 5.0, purity: "22KT", emoji: "⛓️" },
+            { id: 5, name: "Stone Bangle Set (4 pcs)", category: "bangles", weight: 32.0, purity: "22KT", emoji: "⭕" },
+            { id: 6, name: "Thali / Mangalsutra", category: "temple", weight: 6.0, purity: "22KT", emoji: "🕉️" },
+            { id: 7, name: "Kids Anklet Pair", category: "anklets", weight: 4.0, purity: "22KT", emoji: "👣" },
+            { id: 8, name: "Gents Ring", category: "rings", weight: 7.0, purity: "22KT", emoji: "💍" },
+            { id: 9, name: "Bridal Full Set", category: "bridal", weight: 85.0, purity: "22KT", emoji: "👑" },
+            { id: 10, name: "Ear Stud Pair (small)", category: "earrings", weight: 2.0, purity: "22KT", emoji: "✨" },
+            // Added Silver products for demonstrative completeness
+            { id: 11, name: "Traditional Silver Anklets", category: "anklets", weight: 45.0, purity: "Silver", emoji: "👣" },
+            { id: 12, name: "Silver Pooja Plate", category: "temple", weight: 120.0, purity: "Silver", emoji: "🍽️" }
+        ];
+
+        // Global State Variables
+        let currentRates = {};
+        let rateHistory = [];
+        let orderLog = [];
+        let adminSession = null;
+        let selectedProductForModal = null;
+
+        /**
+         * ==========================================
+         * CORE APP STARTUP & SYSTEM LOADER
+         * ==========================================
+         */
+        window.addEventListener('DOMContentLoaded', async () => {
+            // Hide loading spinner with smooth transition
+            setTimeout(() => {
+                const loader = document.getElementById('loading-screen');
+                loader.style.opacity = '0';
+                loader.style.visibility = 'hidden';
+            }, 800);
+
+            // Initialize LocalStorage structures
+            initLocalStorage();
+
+            // Render Page elements
+            renderRates();
+            renderCalculator();
+            renderRateHistory();
+            renderCatalog();
+            populateProductDropdown();
+            
+            // Check Admin session status
+            checkAdminSession();
+
+            // Set up active nav indicator and scroll actions
+            setupScrollSpy();
+            setupMobileNav();
+            setupInactivityTracker();
+        });
+
+        // Sticky nav shadow handler on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        /**
+         * ==========================================
+         * LOCALSTORAGE STATE MANAGEMENT
+         * ==========================================
+         */
+        function initLocalStorage() {
+            // Rates Initialization
+            if (!localStorage.getItem('muruga_rates')) {
+                localStorage.setItem('muruga_rates', JSON.stringify(DEFAULT_RATES));
+                currentRates = DEFAULT_RATES;
+            } else {
+                currentRates = JSON.parse(localStorage.getItem('muruga_rates'));
+            }
+
+            // Rate History Initialization (Mock default last 7 days rates trend)
+            if (!localStorage.getItem('muruga_rate_history')) {
+                const mockHistory = [];
+                const baseDate = new Date();
+                for (let i = 6; i >= 0; i--) {
+                    const d = new Date(baseDate);
+                    d.setDate(baseDate.getDate() - i);
+                    const dateString = d.toLocaleDateString('en-IN');
+                    // Add slight variance to look realistic
+                    const variance = (Math.sin(i) * 50);
+                    mockHistory.push({
+                        date: dateString,
+                        gold22: Math.round(DEFAULT_RATES.gold22 + variance),
+                        gold24: Math.round(DEFAULT_RATES.gold24 + variance),
+                        gold18: Math.round(DEFAULT_RATES.gold18 + variance),
+                        silver_g: Math.round(DEFAULT_RATES.silver_g + (variance / 50))
+                    });
+                }
+                localStorage.setItem('muruga_rate_history', JSON.stringify(mockHistory));
+                rateHistory = mockHistory;
+            } else {
+                rateHistory = JSON.parse(localStorage.getItem('muruga_rate_history'));
+            }
+
+            // Orders Log Initialization (Mock 3 default orders to showcase table details)
+            if (!localStorage.getItem('muruga_orders')) {
+                const mockOrders = [
+                    {
+                        id: "MJ-20260609-001",
+                        name: "K. Rengasamy",
+                        phone: "9842150000",
+                        email: "rengasamy@gmail.com",
+                        city: "Chennimalai",
+                        product: "Kasu Mala (Coin Necklace) - 28g - 22KT",
+                        qty: 1,
+                        notes: "Need it for next week marriage function. Locked rate.",
+                        contactTime: "Morning",
+                        date: new Date(Date.now() - 3600000 * 2).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+                        status: "Pending"
+                    },
+                    {
+                        id: "MJ-20260609-002",
+                        name: "Devi Subramaniam",
+                        phone: "9443588990",
+                        email: "",
+                        city: "Perundurai",
+                        product: "Lakshmi Temple Necklace - 18.5g - 22KT",
+                        qty: 1,
+                        notes: "Making charge discount approved by owner.",
+                        contactTime: "Evening",
+                        date: new Date(Date.now() - 3600000 * 5).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+                        status: "Confirmed"
+                    }
+                ];
+                localStorage.setItem('muruga_orders', JSON.stringify(mockOrders));
+                orderLog = mockOrders;
+            } else {
+                orderLog = JSON.parse(localStorage.getItem('muruga_orders'));
+            }
+        }
+
+        /**
+         * ==========================================
+         * UTILITY FUNCTIONS (TOASTS, SANITIZE, ETC)
+         * ==========================================
+         */
+        // Toast message engine
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            
+            let icon = '🔔';
+            if (type === 'success') icon = '✅';
+            if (type === 'error') icon = '❌';
+
+            toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+            container.appendChild(toast);
+
+            // Trigger reflow for animation
+            setTimeout(() => toast.classList.add('show'), 10);
+
+            // Auto delete
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        // Input Sanitizer to prevent HTML Injection
+        function sanitizeInput(str) {
+            if (!str) return '';
+            return str.replace(/<[^>]*>?/gm, '').trim();
+        }
+
+        // Number Formatting (Indian Rupee Currency layout)
+        function formatRupee(num) {
+            return '₹' + Math.round(num).toLocaleString('en-IN');
+        }
+
+        // Date in IST Format
+        function getISTTimestamp() {
+            return new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+        }
+
+        /**
+         * ==========================================
+         * RENDER FUNCTIONS & LAYOUT BUILDERS
+         * ==========================================
+         */
+        // Render current gold and silver rate cards
+        function renderRates() {
+            document.getElementById('rate-gold22').innerText = formatRupee(currentRates.gold22);
+            document.getElementById('rate-gold24').innerText = formatRupee(currentRates.gold24);
+            document.getElementById('rate-gold18').innerText = formatRupee(currentRates.gold18);
+            document.getElementById('rate-silver-g').innerText = formatRupee(currentRates.silver_g);
+            document.getElementById('rate-silver-kg').innerText = formatRupee(currentRates.silver_kg);
+
+            document.getElementById('time-gold22').innerText = `Last updated: ${currentRates.lastUpdated}`;
+            document.getElementById('time-gold24').innerText = `Last updated: ${currentRates.lastUpdated}`;
+            document.getElementById('time-gold18').innerText = `Last updated: ${currentRates.lastUpdated}`;
+            document.getElementById('time-silver-g').innerText = `Last updated: ${currentRates.lastUpdated}`;
+            document.getElementById('time-silver-kg').innerText = `Last updated: ${currentRates.lastUpdated}`;
+        }
+
+        // Populate rate history table
+        function renderRateHistory() {
+            const tbody = document.getElementById('history-table-body');
+            tbody.innerHTML = '';
+            // Render last 7 days in descending order
+            const reversedHistory = [...rateHistory].reverse();
+            reversedHistory.slice(0, 7).forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${row.date}</strong></td>
+                    <td>${formatRupee(row.gold22)}</td>
+                    <td>${formatRupee(row.gold24)}</td>
+                    <td>${formatRupee(row.gold18)}</td>
+                    <td>${formatRupee(row.silver_g)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Calculate single jewelry price dynamically
+        function calculateJewelryPrice(weight, purity) {
+            let baseRate = 0;
+            let makingPct = 0;
+
+            if (purity === "22KT") {
+                baseRate = currentRates.gold22;
+                makingPct = currentRates.makingGold;
+            } else if (purity === "18KT") {
+                baseRate = currentRates.gold18;
+                makingPct = currentRates.makingGold;
+            } else if (purity === "24KT") {
+                baseRate = currentRates.gold24;
+                makingPct = currentRates.makingGold;
+            } else if (purity === "Silver") {
+                baseRate = currentRates.silver_g;
+                makingPct = currentRates.makingSilver;
+            }
+
+            const metalValue = weight * baseRate;
+            const makingCharge = metalValue * (makingPct / 100);
+            const subtotal = metalValue + makingCharge;
+            const gst = subtotal * 0.03; // 3% jewelry GST
+            const total = subtotal + gst;
+
+            return {
+                rate: baseRate,
+                metalValue: metalValue,
+                makingPct: makingPct,
+                makingValue: makingCharge,
+                gst: gst,
+                total: total
+            };
+        }
+
+        // Render Product Collections
+        function renderCatalog(filterCategory = 'all', searchQuery = '') {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+
+            const filtered = STATIC_PRODUCTS.filter(prod => {
+                const matchCat = filterCategory === 'all' || prod.category === filterCategory;
+                const matchSearch = prod.name.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="grid-column: span 3; text-align: center; padding: 40px; color: var(--text-light);">No ornaments match your search criteria.</div>`;
+                return;
+            }
+
+            filtered.forEach(prod => {
+                const valuation = calculateJewelryPrice(prod.weight, prod.purity);
+                
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-media">${prod.emoji}</div>
+                    <div class="product-details">
+                        <span class="product-purity-tag">${prod.purity}</span>
+                        <h4 class="product-name">${prod.name}</h4>
+                        <p class="product-weight">Weight: ${prod.weight.toFixed(1)} grams</p>
+                        <div class="product-price">
+                            <span class="price-label">Estimated Price (incl. GST)</span>
+                            ${formatRupee(valuation.total)}
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-secondary" onclick="openProductModal(${prod.id})">🔍 Details</button>
+                            <button class="btn btn-primary" onclick="initiateOrderFromCatalog('${prod.name} - ${prod.weight}g - ${prod.purity}')">🛒 Order</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Dynamic Product Selection Dropdown filler
+        function populateProductDropdown() {
+            const select = document.getElementById('order-product');
+            // Remove previous items
+            select.innerHTML = '<option value="" disabled selected>Choose a design...</option>';
+            
+            STATIC_PRODUCTS.forEach(prod => {
+                const optionText = `${prod.name} - ${prod.weight}g - ${prod.purity}`;
+                const opt = document.createElement('option');
+                opt.value = optionText;
+                opt.innerText = optionText;
+                select.appendChild(opt);
+            });
+
+            // Add Custom option
+            const customOpt = document.createElement('option');
+            customOpt.value = "Custom design (specify in notes)";
+            customOpt.innerText = "⭐ Custom design (specify in notes)";
+            select.appendChild(customOpt);
+        }
+
+        /**
+         * ==========================================
+         * CALCULATOR ENGINE
+         * ==========================================
+         */
+        const calcWeightInput = document.getElementById('calc-weight');
+        const calcMetalSelect = document.getElementById('calc-metal');
+
+        function renderCalculator() {
+            const weight = parseFloat(calcWeightInput.value) || 0;
+            const metal = calcMetalSelect.value;
+            
+            let rate = 0;
+            let makingPct = 0;
+
+            if (metal === 'gold22') {
+                rate = currentRates.gold22;
+                makingPct = currentRates.makingGold;
+            } else if (metal === 'gold24') {
+                rate = currentRates.gold24;
+                makingPct = currentRates.makingGold;
+            } else if (metal === 'gold18') {
+                rate = currentRates.gold18;
+                makingPct = currentRates.makingGold;
+            } else if (metal === 'silver') {
+                rate = currentRates.silver_g;
+                makingPct = currentRates.makingSilver;
+            }
+
+            const metalValue = weight * rate;
+            const makingCharge = metalValue * (makingPct / 100);
+            const gst = (metalValue + makingCharge) * 0.03;
+            const total = metalValue + makingCharge + gst;
+
+            document.getElementById('calc-res-rate').innerText = `${formatRupee(rate)} / g`;
+            document.getElementById('calc-res-metal').innerText = formatRupee(metalValue);
+            document.getElementById('calc-res-making-pct').innerText = makingPct;
+            document.getElementById('calc-res-making').innerText = formatRupee(makingCharge);
+            document.getElementById('calc-res-gst').innerText = formatRupee(gst);
+            document.getElementById('calc-res-total').innerText = formatRupee(total);
+        }
+
+        calcWeightInput.addEventListener('input', renderCalculator);
+        calcMetalSelect.addEventListener('change', renderCalculator);
+
+        /**
+         * ==========================================
+         * SEARCH & TABS FILTERING
+         * ==========================================
+         */
+        // Tabs category filtering
+        const tabButtons = document.querySelectorAll('#category-tabs .tab-btn');
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const category = btn.getAttribute('data-category');
+                const searchQuery = document.getElementById('catalog-search').value;
+                renderCatalog(category, searchQuery);
+            });
+        });
+
+        // Search filtering
+        document.getElementById('catalog-search').addEventListener('input', (e) => {
+            const query = e.target.value;
+            const activeTab = document.querySelector('#category-tabs .tab-btn.active');
+            const category = activeTab ? activeTab.getAttribute('data-category') : 'all';
+            renderCatalog(category, query);
+        });
+
+        /**
+         * ==========================================
+         * DETAIL MODAL ACTIONS
+         * ==========================================
+         */
+        function openProductModal(productId) {
+            const prod = STATIC_PRODUCTS.find(p => p.id === productId);
+            if (!prod) return;
+
+            selectedProductForModal = prod;
+            const valuation = calculateJewelryPrice(prod.weight, prod.purity);
+
+            document.getElementById('modal-product-title').innerText = prod.name;
+            document.getElementById('modal-product-name').innerText = prod.name;
+            document.getElementById('modal-product-emoji').innerText = prod.emoji;
+            document.getElementById('modal-product-meta').innerText = `Weight: ${prod.weight.toFixed(1)}g | Purity: ${prod.purity}`;
+            
+            document.getElementById('modal-rate-val').innerText = `${formatRupee(valuation.rate)} / g`;
+            document.getElementById('modal-metal-val').innerText = formatRupee(valuation.metalValue);
+            document.getElementById('modal-making-pct').innerText = valuation.makingPct;
+            document.getElementById('modal-making-val').innerText = formatRupee(valuation.makingValue);
+            document.getElementById('modal-gst-val').innerText = formatRupee(valuation.gst);
+            document.getElementById('modal-total-val').innerText = formatRupee(valuation.total);
+
+            // Connect Order button to form redirection
+            const orderBtn = document.getElementById('modal-order-btn');
+            orderBtn.onclick = () => {
+                closeProductModal();
+                initiateOrderFromCatalog(`${prod.name} - ${prod.weight}g - ${prod.purity}`);
+            };
+
+            document.getElementById('product-detail-modal').classList.add('active');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-detail-modal').classList.remove('active');
+            selectedProductForModal = null;
+        }
+
+        // Close modal when clicking backdrop overlay
+        document.getElementById('product-detail-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'product-detail-modal') closeProductModal();
+        });
+
+        // Trigger order fill and smooth scroll
+        function initiateOrderFromCatalog(productString) {
+            const select = document.getElementById('order-product');
+            select.value = productString;
+            
+            // Smooth scroll to order section
+            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Selected: ${productString}. Complete the form.`, 'success');
+        }
+
+        /**
+         * ==========================================
+         * ORDER / RESERVATION SUBMISSION SYSTEM
+         * ==========================================
+         */
+        const orderForm = document.getElementById('order-enquiry-form');
+        
+        orderForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = sanitizeInput(document.getElementById('order-name').value);
+            const phone = sanitizeInput(document.getElementById('order-phone').value);
+            const email = sanitizeInput(document.getElementById('order-email').value);
+            const city = sanitizeInput(document.getElementById('order-city').value);
+            const product = sanitizeInput(document.getElementById('order-product').value);
+            const qty = parseInt(document.getElementById('order-qty').value) || 1;
+            const notes = sanitizeInput(document.getElementById('order-notes').value);
+            const time = sanitizeInput(document.getElementById('order-time').value);
+
+            // 1. Validations
+            if (!name || !phone || !product) {
+                showToast('Please fill all mandatory fields.', 'error');
+                return;
+            }
+
+            // 10-Digit Mobile Indian format validation
+            const phoneRegex = /^[6-9]\d{9}$/;
+            if (!phoneRegex.test(phone)) {
+                showToast('Please enter a valid 10-digit Indian Mobile Number.', 'error');
+                return;
+            }
+
+            // Optional Email Validation
+            if (email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showToast('Please enter a valid email format.', 'error');
+                    return;
+                }
+            }
+
+            // 2. Spam Rate Limiting (30 seconds check)
+            const lastSubmit = localStorage.getItem('muruga_last_order_time');
+            const now = Date.now();
+            if (lastSubmit && (now - parseInt(lastSubmit)) < 30000) {
+                const waitTime = Math.round((30000 - (now - parseInt(lastSubmit))) / 1000);
+                showToast(`Too many submissions. Please wait ${waitTime} seconds.`, 'error');
+                return;
+            }
+
+            // Generate Order ID (MJ-YYYYMMDD-001 format)
+            const today = new Date();
+            const dateStr = today.getFullYear() + String(today.getMonth() + 1).padStart(2, '0') + String(today.getDate()).padStart(2, '0');
+            
+            // Count today's orders to increment ID
+            const todayPrefix = `MJ-${dateStr}`;
+            const todayCount = orderLog.filter(o => o.id.startsWith(todayPrefix)).length;
+            const orderId = `${todayPrefix}-${String(todayCount + 1).padStart(3, '0')}`;
+
+            // Create Order Object
+            const newOrder = {
+                id: orderId,
+                name: name,
+                phone: phone,
+                email: email,
+                city: city,
+                product: product,
+                qty: qty,
+                notes: notes,
+                contactTime: time,
+                date: getISTTimestamp(),
+                status: "Pending"
+            };
+
+            // Save order to LocalStorage database
+            orderLog.push(newOrder);
+            localStorage.setItem('muruga_orders', JSON.stringify(orderLog));
+            localStorage.setItem('muruga_last_order_time', now.toString());
+
+            // Render updated order count in admin dashboard if opened
+            document.getElementById('admin-order-count').innerText = orderLog.length;
+            if (adminSession) {
+                renderAdminOrdersTable();
+            }
+
+            // Show Toast Alert
+            showToast(`Thank you ${name}! Enquiry submitted (ID: ${orderId}).`, 'success');
+
+            // Format WhatsApp prefilled message
+            const waMessage = `ॐ *MURUGA JEWELLERY - ORDER ENQUIRY*\n` +
+                              `------------------------------------\n` +
+                              `*Order ID:* ${orderId}\n` +
+                              `*Name:* ${name}\n` +
+                              `*Phone:* ${phone}\n` +
+                              `*Product:* ${product}\n` +
+                              `*Qty:* ${qty}\n` +
+                              `*Area:* ${city || 'Not specified'}\n` +
+                              `*Notes:* ${notes || 'None'}\n` +
+                              `*Callback Time:* ${time}\n` +
+                              `*Date:* ${newOrder.date}\n` +
+                              `------------------------------------\n` +
+                              `Please confirm my reservation details. Thank you!`;
+
+            const waLink = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
+
+            // Reset Form fields
+            orderForm.reset();
+
+            // Redirect to WhatsApp after slight delay
+            setTimeout(() => {
+                window.open(waLink, '_blank');
+            }, 1000);
+        });
+
+        /**
+         * ==========================================
+         * GENERAL CONTACT FORM SUBMISSION
+         * ==========================================
+         */
+        const generalContactForm = document.getElementById('general-contact-form');
+        generalContactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = sanitizeInput(document.getElementById('contact-name').value);
+            const phone = sanitizeInput(document.getElementById('contact-phone').value);
+            const msg = sanitizeInput(document.getElementById('contact-msg').value);
+
+            // Validations
+            if (!name || !phone || !msg) {
+                showToast('Please fill all mandatory fields.', 'error');
+                return;
+            }
+
+            const phoneRegex = /^[6-9]\d{9}$/;
+            if (!phoneRegex.test(phone)) {
+                showToast('Please enter a valid 10-digit Indian Mobile Number.', 'error');
+                return;
+            }
+
+            // Spam Rate Limiting check
+            const lastContact = localStorage.getItem('muruga_last_contact_time');
+            const now = Date.now();
+            if (lastContact && (now - parseInt(lastContact)) < 30000) {
+                const waitTime = Math.round((30000 - (now - parseInt(lastContact))) / 1000);
+                showToast(`Please wait ${waitTime} seconds before sending another message.`, 'error');
+                return;
+            }
+
+            localStorage.setItem('muruga_last_contact_time', now.toString());
+
+            // Custom Toast
+            showToast('Message stored. Redirecting to WhatsApp...', 'success');
+
+            const waMessage = `ॐ *MURUGA JEWELLERY - ENQUIRY*\n` +
+                              `*Sender:* ${name}\n` +
+                              `*Phone:* ${phone}\n` +
+                              `*Message:* ${msg}`;
+
+            const waLink = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMessage)}`;
+            generalContactForm.reset();
+
+            setTimeout(() => {
+                window.open(waLink, '_blank');
+            }, 1000);
+        });
+
+        /**
+         * ==========================================
+         * SECURITY & STAFF ADMIN CONTROL PANEL
+         * ==========================================
+         */
+        // Standard Custom Hash function for deterministic offline hashing
+        function offlineHash(password) {
+            // Salted simple DJB2 + FNV-1a composite hash to ensure offline capability
+            let hash1 = 5381;
+            let hash2 = 224058;
+            const saltedPass = password + "_muruga_salt_1998";
+            for (let i = 0; i < saltedPass.length; i++) {
+                const char = saltedPass.charCodeAt(i);
+                hash1 = ((hash1 << 5) + hash1) + char;
+                hash2 = (hash2 ^ char) * 16777619;
+            }
+            return (hash1 >>> 0).toString(16) + (hash2 >>> 0).toString(16);
+        }
+
+        // Initialize admin hashed passkey on boot if missing
+        async function getAdminHashedPasskey() {
+            let storedHash = localStorage.getItem('muruga_admin_hash');
+            if (!storedHash) {
+                // Initialize default hash of 'muruga@admin'
+                storedHash = offlineHash(SHOP_CONFIG.defaultPasskey);
+                localStorage.setItem('muruga_admin_hash', storedHash);
+            }
+            return storedHash;
+        }
+
+        // Admin Inactivity tracker
+        function setupInactivityTracker() {
+            const events = ['mousemove', 'keypress', 'scroll', 'click', 'touchstart'];
+            events.forEach(event => {
+                window.addEventListener(event, () => {
+                    if (adminSession) {
+                        const now = Date.now();
+                        adminSession.lastActive = now;
+                        localStorage.setItem('muruga_admin_session', JSON.stringify(adminSession));
+                    }
+                });
+            });
+
+            // Loop checking inactivity every 10 seconds
+            setInterval(() => {
+                if (adminSession) {
+                    const now = Date.now();
+                    const inactiveDuration = now - adminSession.lastActive;
+                    
+                    if (inactiveDuration > 30 * 60 * 1000) { // 30 minutes in milliseconds
+                        logoutAdmin();
+                        showToast('Session expired. Admin logged out for security.', 'error');
+                    }
+                }
+            }, 10000);
+        }
+
+        // Check active session on boot
+        function checkAdminSession() {
+            const sessionStr = localStorage.getItem('muruga_admin_session');
+            if (sessionStr) {
+                const sessionObj = JSON.parse(sessionStr);
+                const now = Date.now();
+                if ((now - sessionObj.lastActive) < 30 * 60 * 1000) {
+                    adminSession = sessionObj;
+                    adminSession.lastActive = now; // update activity
+                    localStorage.setItem('muruga_admin_session', JSON.stringify(adminSession));
+                    showAdminDashboard();
+                } else {
+                    localStorage.removeItem('muruga_admin_session');
+                }
+            }
+        }
+
+        // Handle Admin Login submission
+        const adminLoginForm = document.getElementById('admin-login-form');
+        adminLoginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const passField = document.getElementById('admin-pass');
+            const enteredPass = passField.value.trim();
+
+            if (!enteredPass) return;
+
+            const correctHash = await getAdminHashedPasskey();
+            const enteredHash = offlineHash(enteredPass);
+
+            if (enteredHash === correctHash) {
+                adminSession = {
+                    loginTime: Date.now(),
+                    lastActive: Date.now()
+                };
+                localStorage.setItem('muruga_admin_session', JSON.stringify(adminSession));
+                passField.value = '';
+                showAdminDashboard();
+                showToast('Authentication Successful. Dashboard Unlocked.', 'success');
+                // Scroll to admin view
+                document.getElementById('admin').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                showToast('Incorrect passcode. Access Denied.', 'error');
+                passField.value = '';
+            }
+        });
+
+        // Show dashboard layout
+        function showAdminDashboard() {
+            document.getElementById('admin-login-view').style.display = 'none';
+            document.getElementById('admin-dashboard-view').style.display = 'block';
+
+            // Populate form fields with current values
+            document.getElementById('rate-in-gold22').value = currentRates.gold22;
+            document.getElementById('rate-in-gold24').value = currentRates.gold24;
+            document.getElementById('rate-in-gold18').value = currentRates.gold18;
+            document.getElementById('rate-in-silver-g').value = currentRates.silver_g;
+            document.getElementById('rate-in-silver-kg').value = currentRates.silver_kg;
+            
+            document.getElementById('config-making-gold').value = currentRates.makingGold;
+            document.getElementById('config-making-silver').value = currentRates.makingSilver;
+
+            document.getElementById('admin-order-count').innerText = orderLog.length;
+
+            renderAdminOrdersTable();
+        }
+
+        // Logout Admin Session
+        function logoutAdmin() {
+            adminSession = null;
+            localStorage.removeItem('muruga_admin_session');
+            document.getElementById('admin-login-view').style.display = 'block';
+            document.getElementById('admin-dashboard-view').style.display = 'none';
+        }
+
+        document.getElementById('admin-logout-btn').addEventListener('click', () => {
+            logoutAdmin();
+            showToast('Admin logged out successfully.', 'info');
+        });
+
+        // Toggle admin panel sub-tabs
+        function switchAdminTab(tabName) {
+            const tabs = document.querySelectorAll('.admin-tabs .tab-btn');
+            tabs.forEach(t => t.classList.remove('active'));
+
+            if (tabName === 'rates-pane') {
+                document.getElementById('btn-tab-rates').classList.add('active');
+                document.getElementById('pane-admin-rates-pane').classList.add('active');
+                document.getElementById('pane-admin-orders-pane').classList.remove('active');
+            } else {
+                document.getElementById('btn-tab-orders').classList.add('active');
+                document.getElementById('pane-admin-orders-pane').classList.add('active');
+                document.getElementById('pane-admin-rates-pane').classList.remove('active');
+            }
+        }
+
+        // Handle Daily Rate updates
+        const adminRatesForm = document.getElementById('admin-rates-form');
+        adminRatesForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!adminSession) {
+                showToast('Session expired. Please log in again.', 'error');
+                logoutAdmin();
+                return;
+            }
+
+            const gold22 = parseFloat(document.getElementById('rate-in-gold22').value);
+            const gold24 = parseFloat(document.getElementById('rate-in-gold24').value);
+            const gold18 = parseFloat(document.getElementById('rate-in-gold18').value);
+            const silver_g = parseFloat(document.getElementById('rate-in-silver-g').value);
+            const silver_kg = parseFloat(document.getElementById('rate-in-silver-kg').value);
+
+            const makingGold = parseFloat(document.getElementById('config-making-gold').value);
+            const makingSilver = parseFloat(document.getElementById('config-making-silver').value);
+
+            if (isNaN(gold22) || isNaN(gold24) || isNaN(gold18) || isNaN(silver_g) || isNaN(silver_kg)) {
+                showToast('Please enter valid numerical rates.', 'error');
+                return;
+            }
+
+            const timestamp = getISTTimestamp();
+
+            // Save new rates
+            currentRates = {
+                gold22: gold22,
+                gold24: gold24,
+                gold18: gold18,
+                silver_g: silver_g,
+                silver_kg: silver_kg,
+                makingGold: makingGold,
+                makingSilver: makingSilver,
+                lastUpdated: timestamp
+            };
+            localStorage.setItem('muruga_rates', JSON.stringify(currentRates));
+
+            // Append to rate history
+            const todayStr = new Date().toLocaleDateString('en-IN');
+            
+            // Check if today already exists in history. If yes, update. Otherwise, push new & keep last 7
+            const historyIndex = rateHistory.findIndex(h => h.date === todayStr);
+            const rateRecord = {
+                date: todayStr,
+                gold22: Math.round(gold22),
+                gold24: Math.round(gold24),
+                gold18: Math.round(gold18),
+                silver_g: Math.round(silver_g)
+            };
+
+            if (historyIndex !== -1) {
+                rateHistory[historyIndex] = rateRecord;
+            } else {
+                rateHistory.push(rateRecord);
+                if (rateHistory.length > 7) rateHistory.shift(); // Keep last 7 items
+            }
+            localStorage.setItem('muruga_rate_history', JSON.stringify(rateHistory));
+
+            // Trigger visual pulse glow on rate cards
+            const rateCards = document.querySelectorAll('.rate-card');
+            rateCards.forEach(card => {
+                card.classList.remove('updated-glow');
+                void card.offsetWidth; // Trigger DOM reflow to restart animation
+                card.classList.add('updated-glow');
+            });
+
+            // Update UI elements
+            renderRates();
+            renderRateHistory();
+            renderCalculator();
+            renderCatalog();
+
+            showToast('Rates successfully updated and propagated!', 'success');
+        });
+
+        // Render admin orders table rows
+        function renderAdminOrdersTable() {
+            const tbody = document.getElementById('admin-orders-table-body');
+            tbody.innerHTML = '';
+
+            if (orderLog.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--text-light); padding: 30px;">No bookings found.</td></tr>`;
+                return;
+            }
+
+            // Render orders descending (newest first)
+            const reversedOrders = [...orderLog].reverse();
+            reversedOrders.forEach(order => {
+                const tr = document.createElement('tr');
+                
+                // Status Select input template
+                let statusSelect = `
+                    <select class="admin-status-indicator status-${order.status.toLowerCase()}" 
+                            style="border: none; border-radius: 4px; padding: 4px; font-weight: 600; cursor: pointer;"
+                            onchange="updateOrderStatus('${order.id}', this.value)">
+                        <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                        <option value="Confirmed" ${order.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                        <option value="Delivered" ${order.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                    </select>
+                `;
+
+                tr.innerHTML = `
+                    <td><strong>${order.id}</strong></td>
+                    <td>
+                        <div style="font-weight: 600;">${order.name}</div>
+                        <div style="font-size: 0.78rem; color: var(--text-light);">${order.city || 'No Area'} | ${order.email || 'No email'}</div>
+                        ${order.notes ? `<div style="font-size: 0.75rem; background: #FFFEEB; border-left: 2px solid var(--accent); padding: 4px; margin-top: 5px; font-style: italic;">"${order.notes}"</div>` : ''}
+                    </td>
+                    <td><a href="tel:${order.phone}" style="color: var(--primary); text-decoration: underline;">${order.phone}</a></td>
+                    <td>
+                        <div style="font-weight: 500;">${order.product}</div>
+                        <div style="font-size: 0.8rem; color: var(--text-light);">Qty: ${order.qty}</div>
+                    </td>
+                    <td><span class="badge" style="background-color: #f0f0f0; border: none; color: #333;">${order.contactTime}</span></td>
+                    <td style="font-size: 0.8rem; white-space: nowrap;">${order.date}</td>
+                    <td>
+                        <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.75rem; border-color: rgba(0,0,0,0.15); color: #333;" onclick="printReceipt('${order.id}')">🖨️ Receipt</button>
+                    </td>
+                    <td>${statusSelect}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Trigger Receipt Modal for Print
+        function printReceipt(orderId) {
+            const order = orderLog.find(o => o.id === orderId);
+            if (!order) return;
+
+            // Extract weight/purity from product string or mock it
+            // Safe fallback structure
+            let weight = 8.0;
+            let purity = "22KT";
+            let name = order.product;
+            let emoji = "📿";
+
+            // Try to resolve static product info to get precise breakdown
+            const staticProd = STATIC_PRODUCTS.find(p => order.product.includes(p.name));
+            if (staticProd) {
+                weight = staticProd.weight;
+                purity = staticProd.purity;
+                name = staticProd.name;
+                emoji = staticProd.emoji;
+            }
+
+            const valuation = calculateJewelryPrice(weight * order.qty, purity);
+
+            document.getElementById('modal-product-title').innerText = `Receipt - ${order.id}`;
+            document.getElementById('modal-product-name').innerText = order.product;
+            document.getElementById('modal-product-emoji').innerText = emoji;
+            document.getElementById('modal-product-meta').innerText = `Customer: ${order.name} | Phone: ${order.phone} | Date: ${order.date}`;
+            
+            document.getElementById('modal-rate-val').innerText = `${formatRupee(valuation.rate)} / g`;
+            document.getElementById('modal-metal-val').innerText = formatRupee(valuation.metalValue);
+            document.getElementById('modal-making-pct').innerText = valuation.makingPct;
+            document.getElementById('modal-making-val').innerText = formatRupee(valuation.makingValue);
+            document.getElementById('modal-gst-val').innerText = formatRupee(valuation.gst);
+            document.getElementById('modal-total-val').innerText = formatRupee(valuation.total);
+
+            // Connect Modal order button as print trigger
+            const orderBtn = document.getElementById('modal-order-btn');
+            orderBtn.innerHTML = "🖨️ Print Receipt Now";
+            orderBtn.onclick = () => {
+                window.print();
+            };
+
+            document.getElementById('product-detail-modal').classList.add('active');
+        }
+
+        // Update Order Status
+        function updateOrderStatus(orderId, newStatus) {
+            if (!adminSession) {
+                showToast('Access denied. Log in again.', 'error');
+                logoutAdmin();
+                return;
+            }
+
+            const index = orderLog.findIndex(o => o.id === orderId);
+            if (index !== -1) {
+                orderLog[index].status = newStatus;
+                localStorage.setItem('muruga_orders', JSON.stringify(orderLog));
+                showToast(`Order ${orderId} updated to ${newStatus}`, 'success');
+                renderAdminOrdersTable();
+            }
+        }
+
+        // CSV Export Engine
+        document.getElementById('admin-export-csv').addEventListener('click', () => {
+            if (!adminSession) {
+                showToast('Authentication expired.', 'error');
+                return;
+            }
+
+            if (orderLog.length === 0) {
+                showToast('No orders to export.', 'error');
+                return;
+            }
+
+            let csvContent = "data:text/csv;charset=utf-8,";
+            // Header Row
+            csvContent += "Order ID,Customer Name,Phone Number,Email Address,City/Area,Product Ordered,Quantity,Notes,Callback Time,Date Ordered,Status\n";
+
+            // Data Rows
+            orderLog.forEach(order => {
+                const row = [
+                    order.id,
+                    `"${order.name.replace(/"/g, '""')}"`,
+                    order.phone,
+                    order.email || '',
+                    `"${(order.city || '').replace(/"/g, '""')}"`,
+                    `"${order.product.replace(/"/g, '""')}"`,
+                    order.qty,
+                    `"${(order.notes || '').replace(/"/g, '""').replace(/\n/g, ' ')}"`,
+                    order.contactTime,
+                    `"${order.date}"`,
+                    order.status
+                ];
+                csvContent += row.join(",") + "\n";
+            });
+
+            // Create download anchor trigger
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            
+            const fileDate = new Date().toISOString().split('T')[0];
+            link.setAttribute("download", `muruga_jewellery_orders_${fileDate}.csv`);
+            document.body.appendChild(link); // Required for FF
+            
+            link.click();
+            document.body.removeChild(link);
+            showToast('CSV file exported successfully.', 'success');
+        });
+
+        /**
+         * ==========================================
+         * CORE SCROLLSPY & MOBILE MENU ACTIONS
+         * ==========================================
+         */
+        // Navigation links highlighting on scroll
+        function setupScrollSpy() {
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-links a.nav-item');
+
+            window.addEventListener('scroll', () => {
+                let currentSectionId = '';
+                const scrollPos = window.scrollY + 120; // offset
+
+                sections.forEach(section => {
+                    const top = section.offsetTop;
+                    const height = section.offsetHeight;
+                    if (scrollPos >= top && scrollPos < top + height) {
+                        currentSectionId = section.getAttribute('id');
+                    }
+                });
+
+                if (currentSectionId) {
+                    navItems.forEach(item => {
+                        item.classList.remove('active');
+                        if (item.getAttribute('href') === `#${currentSectionId}`) {
+                            item.classList.add('active');
+                        }
+                    });
+                }
+            });
+
+            // Smooth scroll overrides to ensure active classes update immediately
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    navItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+
+                    // If mobile menu, close it
+                    const navLinks = document.getElementById('nav-links');
+                    navLinks.classList.remove('mobile-active');
+                    document.getElementById('nav-toggle').innerText = '☰';
+                });
+            });
+        }
+
+        // Hamburger trigger
+        function setupMobileNav() {
+            const navToggle = document.getElementById('nav-toggle');
+            const navLinks = document.getElementById('nav-links');
+
+            navToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('mobile-active');
+                if (navLinks.classList.contains('mobile-active')) {
+                    navToggle.innerText = '✕';
+                } else {
+                    navToggle.innerText = '☰';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
